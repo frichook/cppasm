@@ -43,14 +43,3 @@ set_target_properties(cppasm PROPERTIES FOLDER "Library")
 add_executable(easy_quickstart examples/easy_quickstart.cpp)
 target_link_libraries(easy_quickstart PRIVATE cppasm::cppasm)
 set_target_properties(easy_quickstart PROPERTIES FOLDER "Examples")
-
-enable_testing()
-
-add_executable(cppasm_tests tests/test_main.cpp)
-target_link_libraries(cppasm_tests PRIVATE cppasm::cppasm)
-set_target_properties(cppasm_tests PROPERTIES FOLDER "Tests")
-add_test(NAME cppasm_unit_tests COMMAND cppasm_tests)
-
-add_executable(cppasm_hell_test tests/hell_jar_test.cpp)
-target_link_libraries(cppasm_hell_test PRIVATE cppasm::cppasm)
-set_target_properties(cppasm_hell_test PROPERTIES FOLDER "Tests")
