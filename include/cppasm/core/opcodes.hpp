@@ -1,0 +1,240 @@
+#pragma once
+#include <array>
+#include <cstdint>
+#include <string_view>
+
+namespace cppasm {
+
+namespace op {
+inline constexpr std::uint8_t NOP             = 0x00;
+inline constexpr std::uint8_t ACONST_NULL     = 0x01;
+inline constexpr std::uint8_t ICONST_M1       = 0x02;
+inline constexpr std::uint8_t ICONST_0        = 0x03;
+inline constexpr std::uint8_t ICONST_1        = 0x04;
+inline constexpr std::uint8_t ICONST_2        = 0x05;
+inline constexpr std::uint8_t ICONST_3        = 0x06;
+inline constexpr std::uint8_t ICONST_4        = 0x07;
+inline constexpr std::uint8_t ICONST_5        = 0x08;
+inline constexpr std::uint8_t LCONST_0        = 0x09;
+inline constexpr std::uint8_t LCONST_1        = 0x0A;
+inline constexpr std::uint8_t FCONST_0        = 0x0B;
+inline constexpr std::uint8_t FCONST_1        = 0x0C;
+inline constexpr std::uint8_t FCONST_2        = 0x0D;
+inline constexpr std::uint8_t DCONST_0        = 0x0E;
+inline constexpr std::uint8_t DCONST_1        = 0x0F;
+inline constexpr std::uint8_t BIPUSH          = 0x10;
+inline constexpr std::uint8_t SIPUSH          = 0x11;
+inline constexpr std::uint8_t LDC             = 0x12;
+inline constexpr std::uint8_t LDC_W           = 0x13;
+inline constexpr std::uint8_t LDC2_W          = 0x14;
+inline constexpr std::uint8_t ILOAD           = 0x15;
+inline constexpr std::uint8_t LLOAD           = 0x16;
+inline constexpr std::uint8_t FLOAD           = 0x17;
+inline constexpr std::uint8_t DLOAD           = 0x18;
+inline constexpr std::uint8_t ALOAD           = 0x19;
+inline constexpr std::uint8_t ILOAD_0         = 0x1A;
+inline constexpr std::uint8_t ILOAD_1         = 0x1B;
+inline constexpr std::uint8_t ILOAD_2         = 0x1C;
+inline constexpr std::uint8_t ILOAD_3         = 0x1D;
+inline constexpr std::uint8_t LLOAD_0         = 0x1E;
+inline constexpr std::uint8_t LLOAD_1         = 0x1F;
+inline constexpr std::uint8_t LLOAD_2         = 0x20;
+inline constexpr std::uint8_t LLOAD_3         = 0x21;
+inline constexpr std::uint8_t FLOAD_0         = 0x22;
+inline constexpr std::uint8_t FLOAD_1         = 0x23;
+inline constexpr std::uint8_t FLOAD_2         = 0x24;
+inline constexpr std::uint8_t FLOAD_3         = 0x25;
+inline constexpr std::uint8_t DLOAD_0         = 0x26;
+inline constexpr std::uint8_t DLOAD_1         = 0x27;
+inline constexpr std::uint8_t DLOAD_2         = 0x28;
+inline constexpr std::uint8_t DLOAD_3         = 0x29;
+inline constexpr std::uint8_t ALOAD_0         = 0x2A;
+inline constexpr std::uint8_t ALOAD_1         = 0x2B;
+inline constexpr std::uint8_t ALOAD_2         = 0x2C;
+inline constexpr std::uint8_t ALOAD_3         = 0x2D;
+inline constexpr std::uint8_t IALOAD          = 0x2E;
+inline constexpr std::uint8_t LALOAD          = 0x2F;
+inline constexpr std::uint8_t FALOAD          = 0x30;
+inline constexpr std::uint8_t DALOAD          = 0x31;
+inline constexpr std::uint8_t AALOAD          = 0x32;
+inline constexpr std::uint8_t BALOAD          = 0x33;
+inline constexpr std::uint8_t CALOAD          = 0x34;
+inline constexpr std::uint8_t SALOAD          = 0x35;
+inline constexpr std::uint8_t ISTORE          = 0x36;
+inline constexpr std::uint8_t LSTORE          = 0x37;
+inline constexpr std::uint8_t FSTORE          = 0x38;
+inline constexpr std::uint8_t DSTORE          = 0x39;
+inline constexpr std::uint8_t ASTORE          = 0x3A;
+inline constexpr std::uint8_t ISTORE_0        = 0x3B;
+inline constexpr std::uint8_t ISTORE_1        = 0x3C;
+inline constexpr std::uint8_t ISTORE_2        = 0x3D;
+inline constexpr std::uint8_t ISTORE_3        = 0x3E;
+inline constexpr std::uint8_t LSTORE_0        = 0x3F;
+inline constexpr std::uint8_t LSTORE_1        = 0x40;
+inline constexpr std::uint8_t LSTORE_2        = 0x41;
+inline constexpr std::uint8_t LSTORE_3        = 0x42;
+inline constexpr std::uint8_t FSTORE_0        = 0x43;
+inline constexpr std::uint8_t FSTORE_1        = 0x44;
+inline constexpr std::uint8_t FSTORE_2        = 0x45;
+inline constexpr std::uint8_t FSTORE_3        = 0x46;
+inline constexpr std::uint8_t DSTORE_0        = 0x47;
+inline constexpr std::uint8_t DSTORE_1        = 0x48;
+inline constexpr std::uint8_t DSTORE_2        = 0x49;
+inline constexpr std::uint8_t DSTORE_3        = 0x4A;
+inline constexpr std::uint8_t ASTORE_0        = 0x4B;
+inline constexpr std::uint8_t ASTORE_1        = 0x4C;
+inline constexpr std::uint8_t ASTORE_2        = 0x4D;
+inline constexpr std::uint8_t ASTORE_3        = 0x4E;
+inline constexpr std::uint8_t IASTORE         = 0x4F;
+inline constexpr std::uint8_t LASTORE         = 0x50;
+inline constexpr std::uint8_t FASTORE         = 0x51;
+inline constexpr std::uint8_t DASTORE         = 0x52;
+inline constexpr std::uint8_t AASTORE         = 0x53;
+inline constexpr std::uint8_t BASTORE         = 0x54;
+inline constexpr std::uint8_t CASTORE         = 0x55;
+inline constexpr std::uint8_t SASTORE         = 0x56;
+inline constexpr std::uint8_t POP             = 0x57;
+inline constexpr std::uint8_t POP2            = 0x58;
+inline constexpr std::uint8_t DUP             = 0x59;
+inline constexpr std::uint8_t DUP_X1          = 0x5A;
+inline constexpr std::uint8_t DUP_X2          = 0x5B;
+inline constexpr std::uint8_t DUP2            = 0x5C;
+inline constexpr std::uint8_t DUP2_X1         = 0x5D;
+inline constexpr std::uint8_t DUP2_X2         = 0x5E;
+inline constexpr std::uint8_t SWAP            = 0x5F;
+inline constexpr std::uint8_t IADD            = 0x60;
+inline constexpr std::uint8_t LADD            = 0x61;
+inline constexpr std::uint8_t FADD            = 0x62;
+inline constexpr std::uint8_t DADD            = 0x63;
+inline constexpr std::uint8_t ISUB            = 0x64;
+inline constexpr std::uint8_t LSUB            = 0x65;
+inline constexpr std::uint8_t FSUB            = 0x66;
+inline constexpr std::uint8_t DSUB            = 0x67;
+inline constexpr std::uint8_t IMUL            = 0x68;
+inline constexpr std::uint8_t LMUL            = 0x69;
+inline constexpr std::uint8_t FMUL            = 0x6A;
+inline constexpr std::uint8_t DMUL            = 0x6B;
+inline constexpr std::uint8_t IDIV            = 0x6C;
+inline constexpr std::uint8_t LDIV            = 0x6D;
+inline constexpr std::uint8_t FDIV            = 0x6E;
+inline constexpr std::uint8_t DDIV            = 0x6F;
+inline constexpr std::uint8_t IREM            = 0x70;
+inline constexpr std::uint8_t LREM            = 0x71;
+inline constexpr std::uint8_t FREM            = 0x72;
+inline constexpr std::uint8_t DREM            = 0x73;
+inline constexpr std::uint8_t INEG            = 0x74;
+inline constexpr std::uint8_t LNEG            = 0x75;
+inline constexpr std::uint8_t FNEG            = 0x76;
+inline constexpr std::uint8_t DNEG            = 0x77;
+inline constexpr std::uint8_t ISHL            = 0x78;
+inline constexpr std::uint8_t LSHL            = 0x79;
+inline constexpr std::uint8_t ISHR            = 0x7A;
+inline constexpr std::uint8_t LSHR            = 0x7B;
+inline constexpr std::uint8_t IUSHR           = 0x7C;
+inline constexpr std::uint8_t LUSHR           = 0x7D;
+inline constexpr std::uint8_t IAND            = 0x7E;
+inline constexpr std::uint8_t LAND            = 0x7F;
+inline constexpr std::uint8_t IOR             = 0x80;
+inline constexpr std::uint8_t LOR             = 0x81;
+inline constexpr std::uint8_t IXOR            = 0x82;
+inline constexpr std::uint8_t LXOR            = 0x83;
+inline constexpr std::uint8_t IINC            = 0x84;
+inline constexpr std::uint8_t I2L             = 0x85;
+inline constexpr std::uint8_t I2F             = 0x86;
+inline constexpr std::uint8_t I2D             = 0x87;
+inline constexpr std::uint8_t L2I             = 0x88;
+inline constexpr std::uint8_t L2F             = 0x89;
+inline constexpr std::uint8_t L2D             = 0x8A;
+inline constexpr std::uint8_t F2I             = 0x8B;
+inline constexpr std::uint8_t F2L             = 0x8C;
+inline constexpr std::uint8_t F2D             = 0x8D;
+inline constexpr std::uint8_t D2I             = 0x8E;
+inline constexpr std::uint8_t D2L             = 0x8F;
+inline constexpr std::uint8_t D2F             = 0x90;
+inline constexpr std::uint8_t I2B             = 0x91;
+inline constexpr std::uint8_t I2C             = 0x92;
+inline constexpr std::uint8_t I2S             = 0x93;
+inline constexpr std::uint8_t LCMP            = 0x94;
+inline constexpr std::uint8_t FCMPL           = 0x95;
+inline constexpr std::uint8_t FCMPG           = 0x96;
+inline constexpr std::uint8_t DCMPL           = 0x97;
+inline constexpr std::uint8_t DCMPG           = 0x98;
+inline constexpr std::uint8_t IFEQ            = 0x99;
+inline constexpr std::uint8_t IFNE            = 0x9A;
+inline constexpr std::uint8_t IFLT            = 0x9B;
+inline constexpr std::uint8_t IFGE            = 0x9C;
+inline constexpr std::uint8_t IFGT            = 0x9D;
+inline constexpr std::uint8_t IFLE            = 0x9E;
+inline constexpr std::uint8_t IF_ICMPEQ       = 0x9F;
+inline constexpr std::uint8_t IF_ICMPNE       = 0xA0;
+inline constexpr std::uint8_t IF_ICMPLT       = 0xA1;
+inline constexpr std::uint8_t IF_ICMPGE       = 0xA2;
+inline constexpr std::uint8_t IF_ICMPGT       = 0xA3;
+inline constexpr std::uint8_t IF_ICMPLE       = 0xA4;
+inline constexpr std::uint8_t IF_ACMPEQ       = 0xA5;
+inline constexpr std::uint8_t IF_ACMPNE       = 0xA6;
+inline constexpr std::uint8_t GOTO            = 0xA7;
+inline constexpr std::uint8_t JSR             = 0xA8;
+inline constexpr std::uint8_t RET             = 0xA9;
+inline constexpr std::uint8_t TABLESWITCH     = 0xAA;
+inline constexpr std::uint8_t LOOKUPSWITCH    = 0xAB;
+inline constexpr std::uint8_t IRETURN         = 0xAC;
+inline constexpr std::uint8_t LRETURN         = 0xAD;
+inline constexpr std::uint8_t FRETURN         = 0xAE;
+inline constexpr std::uint8_t DRETURN         = 0xAF;
+inline constexpr std::uint8_t ARETURN         = 0xB0;
+inline constexpr std::uint8_t RETURN          = 0xB1;
+inline constexpr std::uint8_t GETSTATIC       = 0xB2;
+inline constexpr std::uint8_t PUTSTATIC       = 0xB3;
+inline constexpr std::uint8_t GETFIELD        = 0xB4;
+inline constexpr std::uint8_t PUTFIELD        = 0xB5;
+inline constexpr std::uint8_t INVOKEVIRTUAL   = 0xB6;
+inline constexpr std::uint8_t INVOKESPECIAL   = 0xB7;
+inline constexpr std::uint8_t INVOKESTATIC    = 0xB8;
+inline constexpr std::uint8_t INVOKEINTERFACE = 0xB9;
+inline constexpr std::uint8_t INVOKEDYNAMIC   = 0xBA;
+inline constexpr std::uint8_t NEW             = 0xBB;
+inline constexpr std::uint8_t NEWARRAY        = 0xBC;
+inline constexpr std::uint8_t ANEWARRAY       = 0xBD;
+inline constexpr std::uint8_t ARRAYLENGTH     = 0xBE;
+inline constexpr std::uint8_t ATHROW          = 0xBF;
+inline constexpr std::uint8_t CHECKCAST       = 0xC0;
+inline constexpr std::uint8_t INSTANCEOF      = 0xC1;
+inline constexpr std::uint8_t MONITORENTER    = 0xC2;
+inline constexpr std::uint8_t MONITOREXIT     = 0xC3;
+inline constexpr std::uint8_t WIDE            = 0xC4;
+inline constexpr std::uint8_t MULTIANEWARRAY  = 0xC5;
+inline constexpr std::uint8_t IFNULL          = 0xC6;
+inline constexpr std::uint8_t IFNONNULL       = 0xC7;
+inline constexpr std::uint8_t GOTO_W          = 0xC8;
+inline constexpr std::uint8_t JSR_W           = 0xC9;
+} // namespace op
+
+struct OpcodeMeta {
+    std::string_view mnemonic{"unused"};
+    std::int8_t stackDelta{0};
+    bool isTerminator{false};
+    bool isJump{false};
+    bool valid{false};
+};
+
+// Thread-safe immutable Meyers' Singleton for JVM opcode metadata.
+class OpcodeRegistry final {
+public:
+    OpcodeRegistry(const OpcodeRegistry&) = delete;
+    OpcodeRegistry& operator=(const OpcodeRegistry&) = delete;
+    OpcodeRegistry(OpcodeRegistry&&) = delete;
+    OpcodeRegistry& operator=(OpcodeRegistry&&) = delete;
+
+    [[nodiscard]] static const OpcodeRegistry& instance() noexcept;
+
+    [[nodiscard]] const OpcodeMeta& get(std::uint8_t opcode) const noexcept {
+        return table_[opcode];
+    }
+
+private:
+    OpcodeRegistry() noexcept;
+    std::array<OpcodeMeta, 256> table_{};
+};
+
+} // namespace cppasm

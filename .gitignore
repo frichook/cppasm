@@ -1,0 +1,13 @@
+# Build directories & IDE state
+build/
+out/
+.vs/
+*.user
+*.suo
+*.log
+
+# Compiled / temporary test artifacts
+*.class
+*.jar
+generated_from_cpp/
+quickstart_out/
