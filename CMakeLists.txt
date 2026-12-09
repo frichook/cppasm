@@ -39,7 +39,3 @@ else()
 endif()
 
 set_target_properties(cppasm PROPERTIES FOLDER "Library")
-
-add_executable(easy_quickstart examples/easy_quickstart.cpp)
-target_link_libraries(easy_quickstart PRIVATE cppasm::cppasm)
-set_target_properties(easy_quickstart PROPERTIES FOLDER "Examples")
